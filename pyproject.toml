@@ -36,7 +36,7 @@ dev = [
     "pytest>=8.0.0",
     "pytest-cov>=4.0.0",
     "ruff>=0.1.0",
-    "mypy>=1.0.0",
+    "ty>=0.0.112",
 ]
 docs = [
     "mkdocs>=1.5.0",
@@ -68,6 +68,8 @@ include = [
 
 [tool.ruff]
 line-length = 88
+# Ruff formats authored Python, not illustrative Markdown code snippets.
+extend-exclude = ["*.md"]
 target-version = "py311"
 
 [tool.ruff.lint]
@@ -147,26 +149,6 @@ quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
 line-ending = "auto"
-
-[tool.mypy]
-python_version = "3.11"
-strict = true
-warn_return_any = true
-warn_unused_configs = true
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-check_untyped_defs = true
-disallow_untyped_decorators = true
-no_implicit_optional = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-warn_no_return = true
-warn_unreachable = true
-strict_equality = true
-
-[tool.bandit]
-exclude_dirs = ["tests", "docs"]
-skips = ["B101"]  # Allow assert in production code
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,112 +1,20 @@
-# Pre-commit hooks for statatest
-# See https://pre-commit.com for more information
-
+# Restore the locked dev environment before installing prek.
 repos:
-  # Essential security and file checks
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
-    hooks:
-      - id: check-added-large-files
-        args: ['--maxkb=500']
-      - id: detect-private-key
-      - id: end-of-file-fixer
-      - id: trailing-whitespace
-      - id: check-yaml
-      - id: check-json
-      - id: check-toml
-      - id: check-merge-conflict
-      - id: check-ast
-      - id: check-case-conflict
-      - id: check-docstring-first
-      - id: debug-statements
-      - id: name-tests-test
-        args: ['--pytest-test-first']
-
-  # Python code formatting and linting with ruff (faster than black/isort/flake8)
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.6
-    hooks:
-      - id: ruff
-        name: 🐍 Lint Python code with ruff
-        args: ['--fix', '--exit-non-zero-on-fix']
-        types_or: [python, pyi]
-        stages: [pre-commit]
-      - id: ruff-format
-        name: 🐍 Format Python code with ruff
-        types_or: [python, pyi]
-        stages: [pre-commit]
-
-  # Type checking with mypy (runs on push only)
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.14.1
-    hooks:
-      - id: mypy
-        name: 🐍 Check Python types with mypy
-        args: ['--strict']
-        additional_dependencies: ['click']
-        files: '^src/statatest/'
-        stages: [pre-push, manual]
-
-  # Spell checking
-  - repo: https://github.com/codespell-project/codespell
-    rev: v2.3.0
-    hooks:
-      - id: codespell
-        name: 📖 Check spelling with codespell
-        args: ['--skip', '*.ado,*.smcl']
-        stages: [pre-commit]
-
-  # Security scanning with bandit
-  - repo: https://github.com/pycqa/bandit
-    rev: 1.8.3
-    hooks:
-      - id: bandit
-        name: 🔒 Security check with bandit
-        args: ['-c', 'pyproject.toml']
-        additional_dependencies: ['bandit[toml]']
-        stages: [pre-push, manual]
-
-  # Markdown formatting with prettier
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v4.0.0-alpha.8
-    hooks:
-      - id: prettier
-        name: 📝 Format Markdown with prettier
-        types: [markdown]
-        args: ['--prose-wrap', 'always', '--print-width', '80']
-        stages: [pre-commit]
-
-  # Markdown linting (check only, runs on push)
-  - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.43.0
-    hooks:
-      - id: markdownlint
-        name: 📝 Lint Markdown formatting
-        args: ['--config', '.markdownlint.json']
-        stages: [pre-push, manual]
-
-  # Stata .ado file checks (custom)
   - repo: local
     hooks:
-      - id: stata-ado-check
-        name: 📊 Check Stata .ado files
-        entry: bash
-        args:
-          - -c
-          - |
-            # Check .ado files have version statement
-            for file in $(git diff --cached --name-only | grep '\.ado$'); do
-              if [ -f "$file" ] && ! grep -q "^version " "$file" && ! grep -q "^    version " "$file"; then
-                echo "Missing 'version' statement in $file"
-                exit 1
-              fi
-            done
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run --locked --no-sync --offline ruff check --no-fix --
         language: system
-        pass_filenames: false
-        stages: [pre-commit]
-
-# Global settings
-default_language_version:
-  python: python3
-
-fail_fast: false
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: Ruff format check
+        entry: uv run --locked --no-sync --offline ruff format --check --
+        language: system
+        types_or: [python, pyi]
+      - id: ty
+        name: ty type check
+        entry: uv run --locked --no-sync --offline ty check --
+        language: system
+        files: ^src/statatest/
+        types_or: [python, pyi]

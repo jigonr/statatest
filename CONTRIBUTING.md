@@ -71,7 +71,7 @@ git push origin feat/your-feature-name
 
 - [ ] All tests pass (`uv run pytest tests/`)
 - [ ] Linting passes (`uv run ruff check src/ tests/`)
-- [ ] Type checking passes (`uv run mypy src/ --strict`)
+- [ ] Type checking passes (`uv run --locked ty check src/statatest`)
 - [ ] Coverage maintained at 90%+
 - [ ] Commit messages follow Conventional Commits
 - [ ] Documentation updated if needed
@@ -101,8 +101,28 @@ uv run pytest tests/ -v
 uv run ruff check src/ tests/
 
 # Run type checking
-uv run mypy src/ --strict
+uv run --locked ty check src/statatest
 ```
+
+### Optional local Git hooks
+
+```sh
+uv sync --locked --extra dev --extra docs
+uvx prek install --hook-type pre-commit --hook-command 'uvx --offline prek'
+```
+
+The hooks check staged Python with Ruff and ty. They do not format files in place
+or run tests. Run `uv run --locked --no-sync pytest` when changing behavior, and
+`uv run --locked --no-sync mkdocs build --strict` when changing documentation.
+Licensed Stata integration remains available on demand:
+
+```sh
+uv run --locked --no-sync statatest -v tests/stata/
+```
+
+GitHub runs documentation deployment and retains manual PyPI publishing; no
+scheduled test workflow runs. The CI recipes in the documentation are examples
+for users of statatest, not this repository's workflows.
 
 ### Running Specific Tests
 
@@ -123,7 +143,7 @@ uv run pytest tests/ --cov=src/statatest --cov-report=term-missing
 
 - **Formatter**: ruff format
 - **Linter**: ruff check
-- **Type checker**: mypy --strict
+- **Type checker**: ty check
 - **Docstrings**: Google style
 
 ```python
