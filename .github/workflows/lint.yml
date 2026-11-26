@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   python:
-    name: Python (ruff + mypy)
+    name: Python (ruff + mypy + ty)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -39,6 +39,9 @@ jobs:
 
       - name: Run mypy
         run: uv run mypy src/statatest --strict
+
+      - name: Run ty
+        run: uv run ty check src/statatest
 
   yaml:
     name: YAML (yamllint)
