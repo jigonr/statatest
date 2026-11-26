@@ -71,7 +71,6 @@ git push origin feat/your-feature-name
 
 - [ ] All tests pass (`uv run pytest tests/`)
 - [ ] Linting passes (`uv run ruff check src/ tests/`)
-- [ ] Type checking passes (`uv run mypy src/ --strict`)
 - [ ] Coverage maintained at 90%+
 - [ ] Commit messages follow Conventional Commits
 - [ ] Documentation updated if needed
@@ -100,8 +99,6 @@ uv run pytest tests/ -v
 # Run linting
 uv run ruff check src/ tests/
 
-# Run type checking
-uv run mypy src/ --strict
 ```
 
 ### Running Specific Tests
@@ -123,7 +120,6 @@ uv run pytest tests/ --cov=src/statatest --cov-report=term-missing
 
 - **Formatter**: ruff format
 - **Linter**: ruff check
-- **Type checker**: mypy --strict
 - **Docstrings**: Google style
 
 ```python

@@ -5,7 +5,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/statatest.svg)](https://pypi.org/project/statatest/)
 [![Python versions](https://img.shields.io/pypi/pyversions/statatest.svg)](https://pypi.org/project/statatest/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://github.com/jigonr/statatest/actions/workflows/ci.yml/badge.svg)](https://github.com/jigonr/statatest/actions/workflows/ci.yml)
+[Local tests and documentation checks](local-checks.md)
 
 ## Features
 

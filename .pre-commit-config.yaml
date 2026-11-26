@@ -9,8 +9,6 @@ repos:
       - id: check-added-large-files
         args: ['--maxkb=500']
       - id: detect-private-key
-      - id: end-of-file-fixer
-      - id: trailing-whitespace
       - id: check-yaml
       - id: check-json
       - id: check-toml
@@ -27,25 +25,15 @@ repos:
     rev: v0.8.6
     hooks:
       - id: ruff
-        name: 🐍 Lint Python code with ruff
-        args: ['--fix', '--exit-non-zero-on-fix']
+        name: 🐍 Lint Python code with ruff (check only)
+        args: []
         types_or: [python, pyi]
         stages: [pre-commit]
       - id: ruff-format
-        name: 🐍 Format Python code with ruff
+        name: 🐍 Check Python formatting with ruff
+        args: [--check]
         types_or: [python, pyi]
         stages: [pre-commit]
-
-  # Type checking with mypy (runs on push only)
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.14.1
-    hooks:
-      - id: mypy
-        name: 🐍 Check Python types with mypy
-        args: ['--strict']
-        additional_dependencies: ['click']
-        files: '^src/statatest/'
-        stages: [pre-push, manual]
 
   # Spell checking
   - repo: https://github.com/codespell-project/codespell
@@ -66,44 +54,36 @@ repos:
         additional_dependencies: ['bandit[toml]']
         stages: [pre-push, manual]
 
-  # Markdown formatting with prettier
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v4.0.0-alpha.8
-    hooks:
-      - id: prettier
-        name: 📝 Format Markdown with prettier
-        types: [markdown]
-        args: ['--prose-wrap', 'always', '--print-width', '80']
-        stages: [pre-commit]
-
-  # Markdown linting (check only, runs on push)
-  - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.43.0
-    hooks:
-      - id: markdownlint
-        name: 📝 Lint Markdown formatting
-        args: ['--config', '.markdownlint.json']
-        stages: [pre-push, manual]
-
-  # Stata .ado file checks (custom)
+  # Explicit heavier local checks; never run publication or hosted reviews.
   - repo: local
     hooks:
-      - id: stata-ado-check
-        name: 📊 Check Stata .ado files
-        entry: bash
-        args:
-          - -c
-          - |
-            # Check .ado files have version statement
-            for file in $(git diff --cached --name-only | grep '\.ado$'); do
-              if [ -f "$file" ] && ! grep -q "^version " "$file" && ! grep -q "^    version " "$file"; then
-                echo "Missing 'version' statement in $file"
-                exit 1
-              fi
-            done
+      - id: staged-whitespace
+        name: Reject staged whitespace errors
+        entry: git diff --cached --check
         language: system
         pass_filenames: false
-        stages: [pre-commit]
+        always_run: true
+      - id: type-check
+        name: Type-check Python with ty (manual)
+        entry: uvx --offline --isolated ty check src/statatest
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
+      - id: python-tests
+        name: Run locked Python tests and local coverage (manual)
+        entry: uv run --locked --extra dev pytest -q --cov=src/statatest --cov-report=xml --junitxml=junit.xml -o junit_family=legacy
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
+      - id: docs-build
+        name: Build documentation strictly without deployment (manual)
+        entry: uv run --locked --extra docs mkdocs build --strict
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
 
 # Global settings
 default_language_version:

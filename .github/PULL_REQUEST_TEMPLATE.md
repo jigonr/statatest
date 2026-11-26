@@ -15,7 +15,6 @@ Brief description of changes.
 
 - [ ] My code follows the project's style guidelines
 - [ ] I have run `uv run ruff check .` and `uv run ruff format .`
-- [ ] I have run `uv run mypy src/statatest --strict`
 - [ ] I have added tests covering my changes
 - [ ] All new and existing tests pass (`uv run pytest`)
 - [ ] I have updated documentation as needed

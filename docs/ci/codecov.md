@@ -1,6 +1,8 @@
 # Codecov Integration
 
-Upload Stata code coverage to Codecov for PR comments and coverage tracking.
+Optional downstream integration example for users who choose Codecov; this
+repository no longer uploads coverage automatically. See [local checks](../local-checks.md)
+for the current testing contract.
 
 ## Quick Start
 

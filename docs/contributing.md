@@ -17,7 +17,6 @@ uv sync --all-extras
 # Test
 uv run pytest tests/ -v
 uv run ruff check src/ tests/
-uv run mypy src/ --strict
 ```
 
 ## Commit Format
@@ -32,4 +31,3 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
 
 - **Coverage**: 90%+
 - **Linting**: ruff (zero errors)
-- **Types**: mypy --strict

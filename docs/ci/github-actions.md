@@ -1,6 +1,7 @@
 # GitHub Actions
 
-Run Stata tests in GitHub Actions CI/CD pipelines.
+Example for downstream users who choose GitHub Actions; this repository no
+longer defines workflow files. Its own checks are [local](../local-checks.md).
 
 ## Basic Workflow
 
