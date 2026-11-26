@@ -21,7 +21,9 @@ and never update a lock, restage, rewrite, or download on commit. The pre-commit
 hook checks the Git **index** snapshot, not working-tree files, and limits Ruff,
 format, mypy, ty, yamllint, markdownlint, codespell, package Bandit,
 JSON formatting and simple file safeguards to applicable
-added/modified/renamed staged paths. It skips deletions
+added/modified/renamed staged paths. It exports only those staged blobs plus
+relevant indexed tool configuration; package changes also export indexed
+`src/statatest/` imports for type checkers, never the whole repository. It skips deletions
 and empty stages. The commit-msg hook uses repository-installed commitlint and
 `.commitlintrc.yml`. Manual tests below deliberately cover the full corpus;
 they do **not** run on each commit.
