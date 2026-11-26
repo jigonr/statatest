@@ -10,7 +10,7 @@ unrestored environment:
 uv python install 3.11 3.12 3.13
 uv sync --locked --extra dev --extra docs
 bun install --frozen-lockfile
-uvx prek install --hook-type pre-commit --hook-type commit-msg
+uvx prek install --hook-command 'uvx --offline prek' --hook-type pre-commit --hook-type commit-msg
 ```
 
 `.python-version` pins ordinary development to 3.12; `pyproject.toml` and

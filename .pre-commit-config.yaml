@@ -1,5 +1,6 @@
 # Install after `uv sync --locked --extra dev --extra docs` and
-# `bun install --frozen-lockfile`: uvx prek install --hook-type pre-commit
+# `bun install --frozen-lockfile`: uvx prek install
+# --hook-command 'uvx --offline prek' --hook-type pre-commit
 # --hook-type commit-msg. Hook execution is offline and never modifies the index.
 repos:
   - repo: local
