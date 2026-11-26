@@ -1,8 +1,10 @@
 # Local quality and release boundary
 
-The repository's own GitHub Actions workflows have been removed on this branch.
-The former weekly CI workflow is disabled remotely. Nothing here enables a new
-schedule, publishes a release, changes security settings, or deploys Pages.
+The repository's own GitHub Actions workflows and checked-in Dependabot
+version-update schedules have been removed on this branch. The former weekly
+CI workflow is disabled remotely. No recurring update job is configured by this
+tree; this change does not alter GitHub security alerts, publish a release,
+change hosted security settings, or deploy Pages.
 Install the local prerequisites once per checkout; do not run the hooks from an
 unrestored environment:
 
@@ -69,7 +71,9 @@ above cover their actual external package versions.
 The former `publish.yml` used hosted credentials for PyPI; publishing remains
 out of scope and requires an explicit separate decision. `docs.yml` built and
 deployed GitHub Pages; the local strict build replaces only its build gate, not
-its deployment. Hosted Claude review, Dependabot, CodeQL, repository security
-settings and other GitHub-level services are separate controls, not replaced by
-prek. Documentation under `docs/ci/` shows **consumer** CI examples and does
-not establish a workflow for this repository.
+its deployment. Hosted Claude review, CodeQL, repository security settings
+and other GitHub-level services are separate controls, not replaced by prek.
+The checked-in Dependabot pip and Actions version-update schedules are removed;
+this does not disable GitHub security alerts. Documentation under `docs/ci/`
+shows **consumer** CI examples and does not establish a workflow for this
+repository.
