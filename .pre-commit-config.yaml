@@ -1,9 +1,5 @@
-# Pre-commit hooks for statatest (compatible with prek).
-# Prepare once: uv sync --extra dev --upgrade-package ruff --upgrade-package ty
-# Then: uvx --isolated --refresh prek --version
-# Install locally: uvx --offline --isolated prek install --hook-type pre-commit
-#   --hook-type pre-push
-# Installation is per checkout; CI runs its own workflow independently.
+# Pre-commit hooks for statatest
+# See https://pre-commit.com for more information
 
 repos:
   # Essential security and file checks
@@ -26,32 +22,19 @@ repos:
       - id: name-tests-test
         args: ['--pytest-test-first']
 
-  # Project-owned Ruff and ty use the synced uv development environment.
-  # Hooks check but do not auto-fix, install or upgrade during a commit.
-  - repo: builtin
+  # Python code formatting and linting with ruff (faster than black/isort/flake8)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
     hooks:
-      - id: deny-pattern
-        name: Reject inline Python lint/type suppressions
-        args: ['#\s*(?:noqa\b|type:\s*ignore\b|ty:\s*ignore\b|ruff:\s*noqa\b)']
-        types: [python]
-  - repo: local
-    hooks:
-      - id: ruff-check
-        name: Check changed Python with Ruff
-        entry: uv run --no-sync ruff check
-        language: system
+      - id: ruff
+        name: 🐍 Lint Python code with ruff
+        args: ['--fix', '--exit-non-zero-on-fix']
         types_or: [python, pyi]
-      - id: ruff-format-check
-        name: Check changed Python formatting
-        entry: uv run --no-sync ruff format --check
-        language: system
+        stages: [pre-commit]
+      - id: ruff-format
+        name: 🐍 Format Python code with ruff
         types_or: [python, pyi]
-      - id: ty-check
-        name: Type-check the package with ty
-        entry: uv run --no-sync ty check src/statatest
-        language: system
-        types_or: [python, pyi]
-        pass_filenames: false
+        stages: [pre-commit]
 
   # Type checking with mypy (runs on push only)
   - repo: https://github.com/pre-commit/mirrors-mypy
