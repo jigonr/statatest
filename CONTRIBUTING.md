@@ -120,9 +120,11 @@ Licensed Stata integration remains available on demand:
 uv run --locked --no-sync statatest -v tests/stata/
 ```
 
-GitHub runs documentation deployment and retains manual PyPI publishing; no
-scheduled test workflow runs. The CI recipes in the documentation are examples
-for users of statatest, not this repository's workflows.
+GitHub runs Ruff, ty, and the Python unit suite on relevant pushes to `main`.
+CI uses the project's Python 3.12 pin and locked dependencies. There is no test
+schedule; licensed Stata tests stay manual. Documentation deployment and manual
+PyPI publishing are separate. The CI recipes in the documentation are examples
+for users of statatest.
 
 ### Running Specific Tests
 
