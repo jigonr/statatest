@@ -80,29 +80,17 @@ git push origin feat/your-feature-name
 
 ### Prerequisites
 
-- Python 3.11+
-- [uv](https://docs.astral.sh/uv/) package manager
-- Stata 16+ (for integration tests)
+- Python 3.11–3.13 and [uv](https://docs.astral.sh/uv/)
+- Bun and prek for local checks
+- Licensed Stata 18.5 for the current integration run
 
 ### Installation
 
-```bash
-# Clone the repository
-git clone https://github.com/jigonr/statatest.git
-cd statatest
-
-# Install dependencies
-uv sync --all-extras
-
-# Run tests
-uv run pytest tests/ -v
-
-# Run linting
-uv run ruff check src/ tests/
-
-# Run type checking
-uv run mypy src/ --strict
-```
+Clone the repository, then follow [local quality and release boundaries](QUALITY.md)
+for the locked Python/Bun restore, Git hook installation, manual Python matrix,
+Stata tests, and documentation build. Run `uv run --locked --no-sync pytest tests/`
+for a quick unit pass. The hooks inspect staged content and do not replace the
+full manual checks.
 
 ### Running Specific Tests
 

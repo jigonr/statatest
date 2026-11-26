@@ -38,6 +38,9 @@ dev = [
     "ruff>=0.1.0",
     "mypy>=1.0.0",
     "ty>=0.0.112",
+    "yamllint>=1.37",
+    "codespell>=2.4",
+    "bandit[toml]>=1.8",
 ]
 docs = [
     "mkdocs>=1.5.0",
@@ -139,6 +142,9 @@ ignore = [
 ]
 "src/statatest/cli.py" = ["PLR0913"]    # CLI has many options
 "src/statatest/runner.py" = ["S603"]    # Allow subprocess for Stata execution
+# This standalone Git hook intentionally launches local checker binaries and Git;
+# the command list is assembled in code (no shell interpolation). It is not a package.
+"scripts/check_staged.py" = ["S603", "INP001"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
