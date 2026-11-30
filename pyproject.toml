@@ -137,6 +137,8 @@ ignore = [
 ]
 "src/statatest/cli.py" = ["PLR0913"]    # CLI has many options
 "src/statatest/runner.py" = ["S603"]    # Allow subprocess for Stata execution
+# The standalone hook launches locked local tools and Git with argv, not a shell.
+"scripts/check_staged.py" = ["S603", "INP001"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10

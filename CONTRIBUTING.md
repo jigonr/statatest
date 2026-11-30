@@ -111,8 +111,9 @@ uv sync --locked --extra dev --extra docs
 uvx prek install --hook-type pre-commit --hook-command 'uvx --offline prek'
 ```
 
-The hooks check staged Python with Ruff and ty. They do not format files in place
-or run tests. Run `uv run --locked --no-sync pytest` when changing behavior, and
+The hook uses Ruff and ty on staged Python without formatting in place or
+running tests. See [local quality gates](QUALITY.md) for scope and CI coverage.
+Run `uv run --locked --no-sync pytest` when changing behavior, and
 `uv run --locked --no-sync mkdocs build --strict` when changing documentation.
 Licensed Stata integration remains available on demand:
 

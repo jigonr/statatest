@@ -1,20 +1,12 @@
 # Restore the locked dev environment before installing prek.
+# Hook execution is offline and never modifies the index.
 repos:
   - repo: local
     hooks:
-      - id: ruff-check
-        name: Ruff lint
-        entry: uv run --locked --no-sync --offline ruff check --no-fix --
+      - id: staged-quality
+        name: Check staged content with locked local tools
+        entry: uv run --locked --no-sync --offline python scripts/check_staged.py
         language: system
-        types_or: [python, pyi]
-      - id: ruff-format
-        name: Ruff format check
-        entry: uv run --locked --no-sync --offline ruff format --check --
-        language: system
-        types_or: [python, pyi]
-      - id: ty
-        name: ty type check
-        entry: uv run --locked --no-sync --offline ty check --
-        language: system
-        files: ^src/statatest/
-        types_or: [python, pyi]
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
